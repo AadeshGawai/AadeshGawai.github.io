@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aadesh Gawai</title>
+<meta name="claude:search" content="Bold black-and-white personal portfolio of Aadesh Gawai, a firmware engineer for industrial IoT gateways using Embedded Linux, C and C++. Opens with an animated canvas of data packets moving from a PLC through a gateway to the cloud, with rejected packets dropping out. Sections cover what he does, experience, projects, skills, education and contact, with amber highlights. Also known as a developer CV or resume website.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Aadesh Gawai, firmware engineer. Industrial IoT gateways, Embedded Linux, C and C++, MQTT and Azure.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aadesh Gawai | Firmware Engineer">
+<meta property="og:description" content="Industrial IoT gateways, Embedded Linux, C and C++, MQTT and Azure.">
+<meta property="og:url" content="https://aadeshgawai.github.io/">
+<meta property="og:image" content="https://aadeshgawai.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='46' font-family='Arial,sans-serif' font-size='40' font-weight='700' text-anchor='middle' fill='%23ffb224'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: black stage. Big white type, one amber signal colour, an animated packet-flow canvas as the hero moment.
+   Single committed dark look by choice, so every colour is set explicitly. */
+:root{
+  --bg:#000000;
+  --surface:#0b0b0d;
+  --surface-2:#131316;
+  --fg:#ffffff;
+  --muted:#a1a1aa;
+  --line:#26262b;
+  --accent:#ffb224;
+  --ok:#5eead4;
+  --bad:#ff5d5d;
+  --font-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --font-body:"Inter","Segoe UI",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{
+  background:var(--bg);color:var(--fg);font-family:var(--font-body);font-weight:400;font-size:16px;line-height:1.65;
+  padding-block:0 2rem;
+  padding-left:max(18px,env(safe-area-inset-left,0px));
+  padding-right:max(18px,env(safe-area-inset-right,0px));
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.wrap{max-width:68rem;margin-inline:auto}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3,h4{font-family:var(--font-display);text-wrap:balance}
+.mono{font-family:var(--font-mono)}
+.eyebrow{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+
+/* sticky nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin-inline:calc(-1 * max(18px,env(safe-area-inset-left,0px)));padding-inline:max(18px,env(safe-area-inset-left,0px));background:rgba(0,0,0,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .in{max-width:68rem;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;height:3.75rem}
+.logo{font-family:var(--font-display);font-weight:700;font-size:1.1rem;letter-spacing:-.01em}
+.logo b{color:var(--accent)}
+.links{display:flex;align-items:center;gap:1.75rem;font-size:.88rem;color:var(--muted)}
+.links a:hover{color:var(--fg)}
+.pill{display:inline-flex;align-items:center;justify-content:center;padding:.5rem 1.05rem;border-radius:999px;background:var(--fg);color:#000;font-weight:600;font-size:.85rem;transition:transform .2s,background .2s}
+.pill:hover{background:var(--accent);color:#000;transform:translateY(-1px)}
+@media (max-width:44rem){.links a:not(.pill){display:none}}
+
+/* hero */
+.hero{position:relative;padding-block:clamp(3.5rem,9vw,7rem) clamp(2.5rem,6vw,4rem)}
+.hero::before{content:"";position:absolute;inset:-5rem 0 auto;height:36rem;background:radial-gradient(48% 55% at 78% 8%,rgba(255,178,36,.16),transparent 70%);pointer-events:none;z-index:-1}
+.status{display:inline-flex;align-items:center;gap:.6rem;padding:.4rem .9rem;border:1px solid var(--line);border-radius:999px;font-size:.82rem;color:var(--muted);background:var(--surface)}
+.dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(94,234,212,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 .55rem rgba(94,234,212,0)}100%{box-shadow:0 0 0 0 rgba(94,234,212,0)}}
+.hero h1{font-weight:700;font-size:clamp(3rem,11.5vw,8.25rem);line-height:.94;letter-spacing:-.045em;margin-top:1.5rem}
+.hero h2.sub{font-weight:500;font-size:clamp(1.35rem,3.6vw,2.4rem);line-height:1.2;letter-spacing:-.02em;color:var(--muted);margin-top:1.25rem;max-width:40rem}
+.hero h2.sub em{font-style:normal;color:var(--accent)}
+.hero .lead{max-width:36rem;margin-top:1.5rem;color:var(--muted);font-size:1.05rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem;border-radius:999px;border:1px solid var(--line);font-weight:500;font-size:.95rem;transition:border-color .2s,transform .2s,background .2s}
+.btn:hover{border-color:var(--fg);transform:translateY(-1px)}
+.btn.main{background:var(--fg);color:#000;border-color:var(--fg);font-weight:600}
+.btn.main:hover{background:var(--accent);border-color:var(--accent)}
+
+/* signal stage */
+.stage{margin-top:3.5rem;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,var(--surface),#050506);padding:1rem 1rem .9rem;overflow:hidden}
+.stage canvas{display:block;width:100%;height:11rem}
+@media (min-width:44rem){.stage{padding:1.25rem 1.5rem 1rem}.stage canvas{height:13.5rem}}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;justify-content:space-between;align-items:center;margin-top:.5rem;font-family:var(--font-mono);font-size:.72rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:.45rem}
+.legend i{width:.55rem;height:.55rem;border-radius:50%;display:inline-block}
+.legend .grp{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:1.25rem}
+@media (min-width:52rem){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stats div{background:var(--bg);padding:1.25rem 1.25rem;min-width:0}
+.stats dt{font-family:var(--font-display);font-weight:700;font-size:clamp(1.4rem,3.4vw,2.1rem);letter-spacing:-.03em;line-height:1.1;overflow-wrap:anywhere}
+.stats dd{margin-top:.35rem;font-size:.82rem;color:var(--muted)}
+
+/* sections */
+section{padding-block:clamp(3.5rem,8vw,6.5rem) 0}
+section>.eyebrow{display:block}
+section>h2{font-weight:700;font-size:clamp(2rem,5.5vw,3.5rem);letter-spacing:-.035em;line-height:1.05;margin-top:.75rem;max-width:44rem}
+section>h2 span{color:var(--muted)}
+
+/* what I do */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;margin-top:2.5rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.4rem;min-width:0;transition:border-color .25s,background .25s,transform .25s}
+.card:hover{border-color:rgba(255,178,36,.55);background:var(--surface-2);transform:translateY(-3px)}
+.card .tag{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.card h3{font-weight:600;font-size:1.2rem;letter-spacing:-.015em;margin-top:.6rem}
+.card p{color:var(--muted);font-size:.93rem;margin-top:.5rem}
+
+/* timeline */
+.tl{margin-top:2.5rem;display:grid;gap:3rem}
+.job{position:relative;padding-left:1.75rem;border-left:1px solid var(--line)}
+.job::before{content:"";position:absolute;left:-.4rem;top:.55rem;width:.8rem;height:.8rem;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.job header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.25rem 1.5rem}
+.job h3{font-weight:600;font-size:clamp(1.35rem,3vw,1.8rem);letter-spacing:-.02em}
+.job .when{font-family:var(--font-mono);font-size:.8rem;color:var(--muted)}
+.job .org{color:var(--accent);font-weight:500;margin-top:.2rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem;margin-top:1.5rem}
+.grid2 .card{padding:1.2rem}
+.grid2 h4{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.grid2 p{margin-top:.5rem;color:#d4d4d8;font-size:.93rem}
+.job .plain{margin-top:1rem;color:var(--muted);max-width:40rem}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin-top:2.5rem}
+.proj{display:flex;flex-direction:column;gap:.7rem;min-height:100%}
+.proj .top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.proj .arrow{font-size:1.1rem;color:var(--muted);transition:color .2s,transform .2s}
+a.proj:hover .arrow{color:var(--accent);transform:translate(2px,-2px)}
+.proj h3{margin-top:0}
+.proj .stack{margin-top:auto;padding-top:.6rem;font-family:var(--font-mono);font-size:.74rem;color:var(--muted);overflow-wrap:anywhere}
+
+/* skills */
+.skills{display:grid;gap:1.75rem;margin-top:2.5rem}
+.skills h3{font-family:var(--font-mono);font-weight:500;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.chip{padding:.4rem .9rem;border:1px solid var(--line);border-radius:999px;font-size:.88rem;background:var(--surface);transition:border-color .2s,color .2s}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+
+/* education */
+.edu{margin-top:2.5rem;border-top:1px solid var(--line)}
+.edu li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 2rem;padding-block:1.25rem;border-bottom:1px solid var(--line)}
+.edu .n{font-family:var(--font-display);font-weight:600;font-size:1.2rem;letter-spacing:-.015em}
+.edu small{display:block;color:var(--muted);font-size:.9rem}
+.edu .y{font-family:var(--font-mono);font-size:.8rem;color:var(--muted);padding-top:.35rem}
+
+/* contact */
+.contact{margin-top:clamp(3.5rem,8vw,6.5rem);padding:clamp(2rem,6vw,4.5rem);border:1px solid var(--line);border-radius:28px;background:radial-gradient(60% 90% at 100% 0%,rgba(255,178,36,.16),transparent 70%),var(--surface)}
+.contact h2{font-weight:700;font-size:clamp(2.1rem,6.5vw,4.5rem);letter-spacing:-.04em;line-height:1;max-width:46rem}
+.contact h2 span{color:var(--accent)}
+.contact p{margin-top:1.25rem;color:var(--muted);max-width:32rem}
+.mail{display:block;margin-top:2rem;font-family:var(--font-display);font-weight:500;font-size:clamp(1.15rem,3.6vw,2rem);letter-spacing:-.02em;overflow-wrap:anywhere;border-bottom:1px solid var(--line);padding-bottom:.6rem;transition:border-color .2s,color .2s}
+.mail:hover{color:var(--accent);border-color:var(--accent)}
+.contact .cta button{font:inherit;font-weight:600;cursor:pointer}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:.75rem;color:var(--muted)}
+</style>
+
+  <nav class="nav" aria-label="Main">
+    <div class="in">
+      <a class="logo" href="#top">Aadesh<b>.</b></a>
+      <div class="links">
+        <a href="#about">What I do</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a class="pill" href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+<div class="wrap">
+  <header class="hero" id="top">
+    <span class="status"><span class="dot"></span>Open to new roles</span>
+    <h1>Aadesh<br>Gawai</h1>
+    <h2 class="sub">Firmware engineer building <em>industrial IoT gateways</em> that move data from the factory floor to the cloud.</h2>
+    <p class="lead">3.6 years of C and C++ on Embedded Linux and ARM, from PLC data acquisition to Azure telemetry, plus the production support that keeps gateways running at live sites.</p>
+    <div class="cta">
+      <a class="btn main" href="#contact">Get in touch</a>
+      <a class="btn" href="Aadesh_Gawai_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a class="btn" href="https://linkedin.com/in/aadeshgawai" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/AadeshGawai" target="_blank" rel="noopener">GitHub</a>
+    </div>
+
+    <div class="stage">
+      <canvas id="flow" role="img" aria-label="Animation of data packets travelling from a PLC through a gateway to the cloud. Valid packets continue, malformed packets are dropped at the gateway."></canvas>
+      <div class="legend">
+        <div class="grp">
+          <span><i style="background:#fff"></i>Raw PLC data</span>
+          <span><i style="background:var(--accent)"></i>Validated at the edge</span>
+          <span><i style="background:var(--bad)"></i>Malformed, dropped</span>
+        </div>
+        <span>How the gateway works</span>
+      </div>
+    </div>
+
+    <dl class="stats">
+      <div><dt>3.6 yrs</dt><dd>Firmware experience</dd></div>
+      <div><dt>C &middot; C++</dt><dd>Primary languages</dd></div>
+      <div><dt>Embedded Linux</dt><dd>Yocto &middot; OpenWrt</dd></div>
+      <div><dt>MQTT &middot; Azure</dt><dd>Messaging and cloud</dd></div>
+    </dl>
+  </header>
+
+  <section id="about">
+    <span class="eyebrow">What I do</span>
+    <h2>Reliable data from machines that were never built to share it.</h2>
+    <div class="pillars">
+      <div class="card"><span class="tag">Acquire</span><h3>Talk to PLCs</h3><p>TCP/IP socket data acquisition in C and C++ for real-time communication with industrial controllers.</p></div>
+      <div class="card"><span class="tag">Validate</span><h3>Trust the data</h3><p>Parsing and integrity checks at the edge so malformed and dropped packets never reach the backend.</p></div>
+      <div class="card"><span class="tag">Observe</span><h3>Watch the gateway</h3><p>SecurityAgent tracks logs, Ethernet, USB, services and SIM connectivity, and reports to the cloud.</p></div>
+      <div class="card"><span class="tag">Support</span><h3>Fix it remotely</h3><p>Secure access over SSH and OpenVPN, so most field issues are solved without a site visit.</p></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <span class="eyebrow">Experience</span>
+    <h2>Two roles, one direction.</h2>
+    <div class="tl">
+      <article class="job">
+        <header>
+          <h3>Firmware Engineer</h3>
+          <span class="when">Mar 2023 &ndash; Sep 2026</span>
+        </header>
+        <p class="org">Kemsys Technologies (Kaynes Embedded Systems), Bengaluru</p>
+        <div class="grid2">
+          <div class="card"><h4>Gateway firmware</h4><p>Built the Embedded Linux gateway in C/C++. It reads PLC data over TCP/IP sockets, routes it on Mosquitto MQTT and publishes telemetry with the Azure SDK (C++). It runs across multiple industrial sites.</p></div>
+          <div class="card"><h4>SecurityAgent</h4><p>Designed an internal monitor for logs, Ethernet status, USB devices, the file system, services and network connectivity, with automated cloud reporting.</p></div>
+          <div class="card"><h4>Local gateway UI</h4><p>Put system information, logs and settings management into a local UI, working with senior firmware engineers and web developers.</p></div>
+          <div class="card"><h4>Automation scripts</h4><p>Wrote a setup script that speeds up gateway deployment and a diagnostic script that returns health reports through Azure IoT Cloud-to-Device messaging.</p></div>
+          <div class="card"><h4>One codebase</h4><p>Helped merge several gateway-specific codebases into a single maintainable one.</p></div>
+          <div class="card"><h4>Core developer</h4><p>Shipped features, fixes and firmware updates across releases, and gave customer and production support for gateways at live sites.</p></div>
+        </div>
+      </article>
+
+      <article class="job">
+        <header>
+          <h3>Embedded Systems Trainee</h3>
+          <span class="when">2022 &ndash; Mar 2023</span>
+        </header>
+        <p class="org">Vector India Pvt. Ltd., Hyderabad</p>
+        <p class="plain">Industry-integrated training in C and data structures, C++, TCP/IP, socket programming, 8051 microcontrollers and Embedded C, finished with an RFID identification system on the 8051.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects">
+    <span class="eyebrow">Projects</span>
+    <h2>Built on my own time.</h2>
+    <div class="projects">
+      <div class="card proj">
+        <div class="top"><span class="tag">Embedded Linux</span></div>
+        <h3>Yocto image for Raspberry Pi 5</h3>
+        <p>A custom Linux image with its own recipes and cross-compiled C/C++ applications, checked by booting and testing on the device.</p>
+        <span class="stack">Yocto &middot; Raspberry Pi 5 &middot; C/C++</span>
+      </div>
+      <a class="card proj" href="https://github.com/AadeshGawai/virtual-plc-simulators" target="_blank" rel="noopener">
+        <div class="top"><span class="tag">Tooling</span><span class="arrow">&#8599;</span></div>
+        <h3>Virtual PLC simulator</h3>
+        <p>Reproduces PLC logic and behaviour so gateway software can be tested without physical hardware.</p>
+        <span class="stack">Python</span>
+      </a>
+      <a class="card proj" href="https://github.com/AadeshGawai/rfidbased-system-8051" target="_blank" rel="noopener">
+        <div class="top"><span class="tag">Microcontroller</span><span class="arrow">&#8599;</span></div>
+        <h3>RFID identification system</h3>
+        <p>Reads tags over UART, shows them on a 16x2 LCD, takes 4x4 keypad input and stores tag data in I2C EEPROM.</p>
+        <span class="stack">8051 &middot; Embedded C &middot; Keil uVision</span>
+      </a>
+      <a class="card proj" href="https://github.com/AadeshGawai/voicebridge_prototype" target="_blank" rel="noopener">
+        <div class="top"><span class="tag">AI</span><span class="arrow">&#8599;</span></div>
+        <h3>Voice assistant prototype</h3>
+        <p>Audio in, ChatGPT or Gemini in the middle, spoken answer out.</p>
+        <span class="stack">ChatGPT API &middot; Gemini API</span>
+      </a>
+      <div class="card proj">
+        <div class="top"><span class="tag">IoT</span></div>
+        <h3>Home automation</h3>
+        <p>Device control and monitoring for the home.</p>
+        <span class="stack">ESP32 &middot; Arduino</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <span class="eyebrow">Skills</span>
+    <h2>The toolbox.</h2>
+    <div class="skills">
+      <div><h3>Languages</h3><div class="chips"><span class="chip">C</span><span class="chip">Embedded C</span><span class="chip">C++</span><span class="chip">Bash</span><span class="chip">Python</span></div></div>
+      <div><h3>Systems</h3><div class="chips"><span class="chip">Embedded Linux</span><span class="chip">Yocto</span><span class="chip">OpenWrt</span><span class="chip">FreeRTOS</span><span class="chip">Cross-compilation</span><span class="chip">systemd</span><span class="chip">OTA updates</span></div></div>
+      <div><h3>Hardware</h3><div class="chips"><span class="chip">ARM</span><span class="chip">Raspberry Pi 5</span><span class="chip">STM32</span><span class="chip">ESP32</span><span class="chip">Arduino</span><span class="chip">Siemens IOT2050</span><span class="chip">Teltonika TRB140</span><span class="chip">Quectel EC25-E</span><span class="chip">Quectel EC200</span></div></div>
+      <div><h3>Protocols and buses</h3><div class="chips"><span class="chip">TCP/IP</span><span class="chip">MQTT</span><span class="chip">Modbus RTU</span><span class="chip">CAN bus</span><span class="chip">UART</span><span class="chip">SPI</span><span class="chip">I2C</span><span class="chip">RS485</span><span class="chip">Wi-Fi</span><span class="chip">BLE</span></div></div>
+      <div><h3>Cloud and data</h3><div class="chips"><span class="chip">Azure SDK (C++)</span><span class="chip">JSON</span><span class="chip">SQLite</span><span class="chip">Lighttpd</span><span class="chip">CGI</span></div></div>
+      <div><h3>Debugging and tools</h3><div class="chips"><span class="chip">Serial console</span><span class="chip">Logic analyzer</span><span class="chip">Wireshark</span><span class="chip">Cppcheck</span><span class="chip">Docklight</span><span class="chip">CMake</span><span class="chip">Git</span><span class="chip">SSH</span><span class="chip">OpenVPN</span></div></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <span class="eyebrow">Education</span>
+    <h2>Where it started.</h2>
+    <ul class="edu">
+      <li><div><span class="n">BE, Electronics and Telecommunication</span><small>D. Y. Patil College of Engineering, Pune</small></div><span class="y">2015 &ndash; 2019</span></li>
+      <li><div><span class="n">Diploma, Electronics and Telecommunication</span><small>VYWS Polytechnic, Badnera</small></div><span class="y">2012 &ndash; 2015</span></li>
+      <li><div><span class="n">Embedded Systems Training Program</span><small>Vector India Pvt. Ltd., certificate of completion</small></div><span class="y">2022 &ndash; 2023</span></li>
+    </ul>
+  </section>
+
+  <section id="contact" style="padding-top:0">
+    <div class="contact">
+      <span class="eyebrow">Contact</span>
+      <h2 style="margin-top:.75rem">Let&rsquo;s build something <span>reliable.</span></h2>
+      <p>I am looking for firmware and embedded Linux roles. Email is the fastest way to reach me.</p>
+      <a class="mail" id="email-v" href="mailto:aadeshgawai257@gmail.com">aadeshgawai257@gmail.com</a>
+      <div class="cta">
+        <button type="button" class="btn main" id="copy-email">Copy email</button>
+        <a class="btn" href="https://linkedin.com/in/aadeshgawai" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/AadeshGawai" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Aadesh Gawai</span>
+    <span>Bengaluru, India</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  /* copy email */
+  var btn=document.getElementById('copy-email'),v=document.getElementById('email-v');
+  if(btn&&v){
+    var done=function(t){btn.textContent=t;setTimeout(function(){btn.textContent='Copy email';},1800);};
+    var fallback=function(){
+      try{var r=document.createRange();r.selectNodeContents(v);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}catch(e){}
+      done('Selected');
+    };
+    btn.addEventListener('click',function(){
+      var t=v.textContent.trim();
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(function(){done('Copied');},fallback);
+      }else{fallback();}
+    });
+  }
+
+  /* packet flow canvas */
+  var c=document.getElementById('flow');
+  if(!c||!c.getContext)return;
+  var ctx=c.getContext('2d');
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var W=0,H=0,packets=[],pulses=[],last=0,spawnT=0,gwGlow=0,raf=0;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FG='#ffffff',MUT='#a1a1aa',LINE='#34343a',ACC='#ffb224',OK='#5eead4',BAD='#ff5d5d';
+  var MONO='"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace';
+  var PX=[0.11,0.5,0.89];
+
+  function size(){
+    var r=c.getBoundingClientRect();W=r.width;H=r.height;
+    c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    if(reduce)draw(0);
+  }
+  function rr(x,y,w,h,r){
+    ctx.beginPath();
+    if(ctx.roundRect){ctx.roundRect(x,y,w,h,r);}else{ctx.rect(x,y,w,h);}
+  }
+  function cy(){return H*0.42;}
+  function node(x,label,hot){
+    var w=Math.min(76,W*0.2),h=46,y=cy()-h/2;
+    ctx.save();
+    if(hot){ctx.shadowColor=ACC;ctx.shadowBlur=8+gwGlow*22;}
+    rr(x-w/2,y,w,h,12);
+    ctx.fillStyle='#08080a';ctx.fill();
+    ctx.lineWidth=hot?1.6:1;
+    ctx.strokeStyle=hot?ACC:'#3a3a41';ctx.stroke();
+    ctx.restore();
+    /* little chip glyph */
+    ctx.strokeStyle=hot?ACC:MUT;ctx.lineWidth=1.2;
+    ctx.strokeRect(x-8,cy()-8,16,16);
+    for(var i=-1;i<=1;i+=2){
+      for(var k=-4;k<=4;k+=8){
+        ctx.beginPath();ctx.moveTo(x+i*8,cy()+k);ctx.lineTo(x+i*12,cy()+k);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(x+k,cy()+i*8);ctx.lineTo(x+k,cy()+i*12);ctx.stroke();
+      }
+    }
+    ctx.fillStyle=hot?FG:MUT;ctx.font='500 11px '+MONO;ctx.textAlign='center';
+    ctx.fillText(label,x,y+h+20);
+  }
+  function lines(){
+    var y=cy();
+    ctx.lineWidth=1;
+    ctx.strokeStyle=LINE;ctx.setLineDash([4,5]);
+    ctx.beginPath();ctx.moveTo(W*PX[0]+38,y);ctx.lineTo(W*PX[1]-38,y);ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle='rgba(255,178,36,.45)';
+    ctx.beginPath();ctx.moveTo(W*PX[1]+38,y);ctx.lineTo(W*PX[2]-38,y);ctx.stroke();
+    ctx.fillStyle=MUT;ctx.font='400 10.5px '+MONO;ctx.textAlign='center';
+    ctx.fillText(W<430?'TCP/IP':'TCP/IP sockets',(W*PX[0]+W*PX[1])/2,y-14);
+    ctx.fillText(W<430?'MQTT':'MQTT \u00b7 Azure SDK',(W*PX[1]+W*PX[2])/2,y-14);
+  }
+  function spawn(){packets.push({x:W*PX[0]+38,dy:0,vy:0,state:0,bad:Math.random()<0.2,a:1});}
+  function draw(dt){
+    ctx.clearRect(0,0,W,H);
+    lines();
+    node(W*PX[0],'PLC',false);
+    node(W*PX[1],'GATEWAY',true);
+    node(W*PX[2],'CLOUD',false);
+    /* pulses at cloud */
+    for(var i=pulses.length-1;i>=0;i--){
+      var p=pulses[i];p.t+=dt;
+      var k=p.t/0.7;
+      if(k>=1){pulses.splice(i,1);continue;}
+      ctx.strokeStyle='rgba(94,234,212,'+(0.55*(1-k))+')';ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.arc(W*PX[2],cy(),24+k*26,0,Math.PI*2);ctx.stroke();
+    }
+    /* packets */
+    var gx=W*PX[1],ex=W*PX[2]-38;
+    for(var j=packets.length-1;j>=0;j--){
+      var q=packets[j];
+      q.x+=W*0.2*dt;
+      if(q.state===0&&q.x>=gx-38){
+        q.state=q.bad?2:1;gwGlow=1;
+        if(q.bad){q.vy=60;}
+      }
+      if(q.state===2){q.dy+=q.vy*dt;q.vy+=220*dt;q.a-=dt*1.4;q.x+=W*0.04*dt;}
+      if(q.state===1&&q.x>=ex){pulses.push({t:0});packets.splice(j,1);continue;}
+      if(q.a<=0||q.dy>H){packets.splice(j,1);continue;}
+      var col=q.state===0?FG:(q.state===1?ACC:BAD);
+      ctx.globalAlpha=Math.max(0,q.a);
+      ctx.fillStyle=col;
+      ctx.shadowColor=col;ctx.shadowBlur=q.state===0?4:10;
+      rr(q.x-6,cy()+q.dy-3.5,12,7,2);ctx.fill();
+      ctx.shadowBlur=0;ctx.globalAlpha=1;
+      if(q.state===2&&q.a>0.5){
+        ctx.fillStyle=BAD;ctx.font='500 10px '+MONO;ctx.textAlign='center';
+        ctx.globalAlpha=q.a;ctx.fillText('\u00d7',q.x,cy()+q.dy-10);ctx.globalAlpha=1;
+      }
+    }
+    gwGlow=Math.max(0,gwGlow-dt*2.5);
+  }
+  function seed(){
+    var a=W*PX[0]+38,b=W*PX[1]-38,e=W*PX[2]-38,g=W*PX[1]+38;
+    packets=[
+      {x:a+(b-a)*0.25,dy:0,vy:0,state:0,bad:false,a:1},
+      {x:a+(b-a)*0.7,dy:0,vy:0,state:0,bad:false,a:1},
+      {x:g+(e-g)*0.35,dy:0,vy:0,state:1,bad:false,a:1},
+      {x:g+(e-g)*0.8,dy:0,vy:0,state:1,bad:false,a:1},
+      {x:b+20,dy:26,vy:0,state:2,bad:true,a:0.85}
+    ];
+  }
+  function loop(ts){
+    var dt=Math.min(0.05,(ts-last)/1000||0);last=ts;
+    spawnT+=dt;
+    if(spawnT>0.62){spawnT=0;spawn();}
+    draw(dt);
+    raf=requestAnimationFrame(loop);
+  }
+  size();
+  window.addEventListener('resize',function(){size();if(reduce){seed();draw(0);}});
+  if(reduce){seed();draw(0);}
+  else{
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(e.isIntersecting){if(!raf){last=performance.now();raf=requestAnimationFrame(loop);}}
+          else if(raf){cancelAnimationFrame(raf);raf=0;}
+        });
+      }).observe(c);
+    }else{raf=requestAnimationFrame(loop);}
+  }
+})();
+</script>
+
+</html>
